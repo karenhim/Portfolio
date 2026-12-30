@@ -1,0 +1,287 @@
+/* light-dark(light value, dark value) follows color-scheme. */
+:root {
+  color-scheme: light dark;
+  --note-bg: light-dark(#ffffff, #1e1e1e);
+  --list-bg: light-dark(#f4f4f5, #29292a);
+  --text: light-dark(#1d1d1f, #e8e8ea);
+  --muted: light-dark(#636368, #a5a5ab);
+  --line: light-dark(#dcdcdf, #3b3b3d);
+  --hover: light-dark(#e8e8ea, #353537);
+  --selected: light-dark(#ffdc73, #725500);
+  --selected-muted: light-dark(#5a4a17, #eadcb0);
+  --link: light-dark(#855b00, #ffcf40);
+  --mark: light-dark(#fff0b8, #4b3b0b);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--note-bg);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--selected);
+}
+svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg .filled {
+  fill: currentColor;
+}
+
+/* Note list */
+.note-list {
+  padding: 1.25rem 0.75rem;
+  background: var(--list-bg);
+}
+.note-list h1,
+.note-list h2 {
+  padding-inline: 0.75rem;
+}
+.note-list h1 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+.note-list h2 {
+  margin: 1.25rem 0 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.note-list ul {
+  list-style: none;
+}
+.note-list a {
+  display: block;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+.note-list a:hover {
+  background: var(--hover);
+}
+.note-list a[aria-current] {
+  background: var(--selected);
+}
+.note-list strong,
+.note-list small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note-list strong {
+  font-weight: 600;
+}
+.note-list small {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.note-list a[aria-current] small {
+  color: var(--selected-muted);
+}
+
+/* Open note */
+.toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+}
+.back,
+.profiles a,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+}
+.back {
+  display: none;
+  padding-right: 0.5rem;
+  text-decoration: none;
+}
+.profiles {
+  display: flex;
+  margin-left: auto;
+}
+.profiles a,
+.theme-toggle {
+  justify-content: center;
+  color: var(--muted);
+}
+.theme-toggle {
+  display: none; /* needs JavaScript */
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.js .theme-toggle {
+  display: inline-flex;
+}
+.profiles a:hover,
+.theme-toggle:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+article {
+  max-width: 44rem;
+  padding: 1rem clamp(1.25rem, 5vw, 3.5rem) 4rem;
+  overflow-wrap: break-word;
+}
+article time {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+article h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  outline: none;
+}
+article h3 {
+  margin-top: 1.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+article h4 {
+  margin-top: 0.75rem;
+}
+:is(.video-cover, .embed) + :is(h3, h4) {
+  margin-top: 3rem;
+}
+article p,
+article ul {
+  margin-top: 0.5rem;
+}
+article ul {
+  padding-left: 1.375rem;
+}
+article li {
+  padding-block: 0.375rem;
+}
+article li::marker {
+  color: var(--muted);
+}
+.logo {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+  stroke: none;
+}
+.embed {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  aspect-ratio: 16 / 9;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 1rem;
+  border-radius: 0.5rem;
+}
+.video-cover {
+  position: relative;
+  display: block;
+  max-width: 16rem;
+  margin-top: 0.75rem;
+}
+.video-cover.wide {
+  max-width: none;
+}
+.video-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.video-cover svg {
+  position: absolute;
+  inset: 0;
+  width: 4rem;
+  height: 4rem;
+  margin: auto;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.65);
+  color: #ffffff;
+  fill: currentColor;
+}
+mark {
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+  background: var(--mark);
+  color: inherit;
+}
+
+/* App layout. Without JavaScript, every note simply stays visible. */
+.js body {
+  display: grid;
+  grid-template-columns: clamp(15rem, 28vw, 20rem) minmax(0, 1fr);
+  height: 100dvh;
+}
+.js .note-list,
+.js main {
+  overflow-y: auto;
+}
+.js .note-list {
+  border-right: 1px solid var(--line);
+}
+.js .toolbar {
+  position: sticky;
+  top: 0;
+  background: var(--note-bg);
+}
+.js article:not(.open) {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .js body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .js .note-list {
+    border-right: 0;
+  }
+  .js .back {
+    display: inline-flex;
+  }
+  .js body:not(.show-list) .note-list,
+  .js body.show-list main {
+    display: none;
+  }
+}
