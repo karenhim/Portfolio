@@ -101,6 +101,42 @@ for (const cover of document.querySelectorAll("a[data-youtube]")) {
   });
 }
 
+/* Photos open larger in a pop-up. The alt text is also the caption. */
+const popup = element("dialog");
+popup.className = "photo-popup";
+popup.setAttribute("aria-labelledby", "photo-caption");
+popup.innerHTML = `
+  <form method="dialog">
+    <button aria-label="Close photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </form>
+  <figure>
+    <img alt="" />
+    <figcaption id="photo-caption"></figcaption>
+  </figure>`;
+document.body.append(popup);
+
+for (const photo of document.querySelectorAll(".photo")) {
+  const button = element("button");
+  button.type = "button";
+  button.className = "photo-button";
+  button.setAttribute("aria-haspopup", "dialog");
+  photo.replaceWith(button);
+  button.append(photo);
+  button.addEventListener("click", () => {
+    popup.querySelector("img").src = photo.src;
+    popup.querySelector("figcaption").textContent = photo.alt;
+    popup.showModal();
+  });
+}
+
+// A click outside the photo closes it, and so does the Back button.
+popup.addEventListener("click", (event) => {
+  if (event.target === popup) popup.close();
+});
+addEventListener("hashchange", () => popup.close());
+
 /* Theme: follows the system until the visitor chooses. */
 const toggle = document.querySelector(".theme-toggle");
 const systemDark = matchMedia("(prefers-color-scheme: dark)");

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Karen Himawan</title>
     <meta name="description" content="Karen Himawan's links, projects and notes." />
-    <link rel="icon" type="image/png" href="avatar.png" />
+    <link rel="icon" type="image/png" href="1-images/avatar.png" />
     <script>
       // Runs before the first paint so the saved theme never flashes.
       document.documentElement.classList.add("js");
@@ -14,8 +14,8 @@
         if (saved) document.documentElement.dataset.theme = saved;
       } catch {}
     </script>
-    <link rel="stylesheet" href="style/styles.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="2-code/styles.css" />
+    <script src="2-code/script.js" defer></script>
   </head>
   <body>
     <nav id="notes" class="note-list" aria-label="Notes">
@@ -29,6 +29,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
           Notes
         </a>
+        <!-- ===== LOGOS: GitHub and LinkedIn ===== -->
         <nav class="profiles" aria-label="Profiles">
           <a href="https://github.com/karenhim" aria-label="GitHub" title="GitHub">
             <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
@@ -46,29 +47,32 @@
       </div>
 
       <!--
+        ===== YOUR CONTENT STARTS HERE =====
         ADD A NOTE: copy an <article>, give it a unique id and a data-date.
         ADD A LINK: copy an <li>.
+        ADD A PHOTO: put it in 1-images, then copy the <img class="photo">.
         The <h2> becomes the list title, the first <p> the preview.
         data-pinned puts a note under "Pinned". The first note opens by default.
         <mark> means: placeholder, replace before publishing.
       -->
 
+      <!-- ===== NOTE: LINKS ===== -->
       <article id="links" data-date="2026-12-30" data-pinned>
         <h2>🔗 Links</h2>
         <p>Hello World, here is <a href="#about">Karen</a> 👋</p>
         <h3>Recent uploads</h3>
 
-        <!-- To show another video, replace the ID (twice) and youtube-cover.jpg. -->
+        <!-- To show another video, replace the ID (twice) and 1-images/youtube-cover.jpg. -->
         <h4><a href="https://www.youtube.com/@KarenAudrey">YouTube</a></h4>
         <a class="video-cover wide" data-youtube="YR-pJXHcBag" href="https://www.youtube.com/watch?v=YR-pJXHcBag">
-          <img src="youtube-cover.jpg" alt="Watch on YouTube: 3 bulan Studienkolleg Kaiserslautern" width="1280" height="720" />
+          <img src="1-images/youtube-cover.jpg" alt="Watch on YouTube: 3 bulan Studienkolleg Kaiserslautern" width="1280" height="720" />
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
         </a>
 
-        <!-- To show another video, replace the link and tiktok-cover.jpg. -->
+        <!-- To show another video, replace the link and 1-images/tiktok-cover.jpg. -->
         <h4><a href="https://www.tiktok.com/@karennaudrey">TikTok</a></h4>
         <a class="video-cover" href="https://www.tiktok.com/@karennaudrey/video/7302389150571908354">
-          <img src="tiktok-cover.jpg" alt="Watch on TikTok: Lapor diri / Anmeldung di Jerman" width="1080" height="1920" loading="lazy" />
+          <img src="1-images/tiktok-cover.jpg" alt="Watch on TikTok: Lapor diri / Anmeldung di Jerman" width="1080" height="1920" loading="lazy" />
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
         </a>
 
@@ -80,10 +84,11 @@
         </ul>
       </article>
 
+      <!-- ===== NOTE: ABOUT ME ===== -->
       <article id="about" data-date="2026-12-30">
         <h2>🧑‍💻 About me</h2>
         <p>Hello World, Karen here.</p>
-        <img class="photo" src="about-me.jpg" alt="Karen sitting on a rock in the dolomites with sunglasses on. She looks cool" width="1280" height="960" />
+        <img class="photo" src="1-images/about-me.jpg" alt="Karen sitting on a rock in the dolomites with sunglasses on. She looks cool" width="1280" height="960" />
         <p>I study Business Informatics @ HTW Berlin. I help make data make sense and build automations at De Gruyter Brill.</p>
         <p>In my free time i vibe code and <a href="https://www.instagram.com/wandernating/">touch grass</a> (hike).</p>
         <p><a href="https://github.com/karenhim">Read my projects.</a></p>

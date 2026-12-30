@@ -2,14 +2,14 @@
 :root {
   color-scheme: light dark;
   --note-bg: light-dark(#ffffff, #1e1e1e);
-  --list-bg: light-dark(#f4f4f5, #29292a);
-  --text: light-dark(#1d1d1f, #e8e8ea);
+  --list-bg: light-dark(#f2f2f7, #29292a);
+  --text: light-dark(#000000, #e8e8ea);
   --muted: light-dark(#636368, #a5a5ab);
-  --line: light-dark(#dcdcdf, #3b3b3d);
-  --hover: light-dark(#e8e8ea, #353537);
-  --selected: light-dark(#ffdc73, #725500);
+  --line: light-dark(#c6c6c8, #3b3b3d);
+  --hover: light-dark(#e5e5ea, #353537);
+  --selected: light-dark(#ffd52e, #725500);
   --selected-muted: light-dark(#5a4a17, #eadcb0);
-  --link: light-dark(#855b00, #ffcf40);
+  --link: light-dark(#8f6900, #ffcf40);
   --mark: light-dark(#fff0b8, #4b3b0b);
 }
 :root[data-theme="light"] {
@@ -213,6 +213,57 @@ article li::marker {
   height: auto;
   margin-block: 1rem;
   border-radius: 0.5rem;
+}
+.photo-button {
+  display: block;
+  width: 100%;
+  margin-block: 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  cursor: zoom-in;
+}
+.photo-button .photo {
+  margin: 0;
+}
+.photo-popup {
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: 0;
+  border-radius: 0.75rem;
+  color: var(--text);
+  background: var(--note-bg);
+}
+.photo-popup::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+.photo-popup img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 8rem);
+}
+.photo-popup figcaption {
+  contain: inline-size; /* the photo sets the width, not the caption */
+  padding: 0.75rem 1rem;
+}
+.photo-popup button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgb(0 0 0 / 0.65);
+  cursor: pointer;
+}
+.photo-popup button:focus-visible {
+  outline-color: #ffffff;
+  outline-offset: -4px;
 }
 .video-cover {
   position: relative;
