@@ -167,6 +167,9 @@ article time {
 article h2 {
   font-size: 1.75rem;
   line-height: 1.2;
+}
+/* Script moves focus here for screen readers; a title needs no outline. */
+article h2:focus-visible {
   outline: none;
 }
 article h3 {

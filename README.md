@@ -1,7 +1,7 @@
 # Karen's Notes
 
 My personal site: a one-page link hub in the style of Apple Notes, with light and dark mode.
-Plain HTML, CSS and JavaScript, with no dependencies.
+Notes are written in Markdown. [Eleventy](https://www.11ty.dev) turns them into one plain HTML page.
 
 **Live:** [www.karenhim.com](https://www.karenhim.com)
 
@@ -9,42 +9,61 @@ Plain HTML, CSS and JavaScript, with no dependencies.
 
 | I want to change | Go to |
 |---|---|
-| Text, links, notes | `index.html`, below "YOUR CONTENT STARTS HERE" |
-| Photos, video covers, favicon | `1-images/` |
-| Colors and layout | `2-code/styles.css` |
-| Behavior | `2-code/script.js` |
+| Text, links, notes | `1-notes/` |
+| Photos, video covers, favicon | `2-images/` |
+| Colors and layout | `3-code/styles.css` |
+| Page frame, GitHub and LinkedIn logos | `3-code/index.njk` |
+| Behavior | `3-code/script.js` |
 
-`index.html` must stay at the top level for GitHub Pages.
+## Writing a note
 
-**Add a note:** copy an `<article>` in `index.html`. Its list entry and URL are created automatically.
+Create a file in `1-notes/`, for example `my-note.md`:
 
-```html
-<article id="my-note" data-date="2026-12-30">
-  <h2>💡 My note</h2>
-  <p>The first paragraph becomes the preview in the list.</p>
-</article>
+```markdown
+---
+title: 💡 My note
+date: 2026-12-30
+---
+
+The first paragraph becomes the preview in the list.
+
+## Heading
+
+- [A link](https://example.com)
+
+![This caption shows in the lightbox](photo.jpg)
 ```
 
-- `data-pinned` puts a note under "Pinned".
-- `<img class="photo">` opens in a lightbox, with its `alt` text as the caption.
+- **Pictures:** put the file in `2-images/` and write only its name.
+- **Video covers:** `[![Description](cover.jpg)](https://www.youtube.com/watch?v=...)`
+- **Pinned note:** add `pinned: true` under the date. Pinned notes come first, then the newest.
 
 ## Setup
+
+The public repository holds only the finished site. These steps are for the private source repository.
+
+You need Git and Node.js 18 or newer.
 
 ```bash
 git clone <repository-url>
 cd <repository-folder>
-python -m http.server 5501
+npm install
+npm start
 ```
 
-Open `http://localhost:5501`, or use the Live Server extension in VS Code. Opening `index.html` directly works too, but YouTube videos then open on YouTube.
+Open `http://localhost:5501`. The page reloads when you save.
 
 ## Build and run for production
 
-There is no build step: the files are served as they are. In **Settings → Pages**, choose **Deploy from a branch**, `main` and `/ (root)`. Every push to `main` then updates the live site.
+```bash
+npm run build
+```
+
+The finished site is in `_site/`. Any static host can serve it; this one is on GitHub Pages.
 
 ## Colors
 
-Set at the top of `2-code/styles.css` as `light-dark(light, dark)`. Text meets WCAG AA contrast in both themes.
+Set at the top of `3-code/styles.css` as `light-dark(light, dark)`. Text meets WCAG AA contrast in both themes.
 
 | Variable | Used for | Light | Dark |
 |---|---|---|---|

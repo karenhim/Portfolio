@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Karen Himawan</title>
     <meta name="description" content="Karen Himawan's links, projects and notes." />
-    <link rel="icon" type="image/png" href="1-images/avatar.png" />
+    <link rel="icon" type="image/png" href="2-images/avatar.png" />
     <script>
       // Runs before the first paint so the saved theme never flashes.
       document.documentElement.classList.add("js");
@@ -14,13 +14,13 @@
         if (saved) document.documentElement.dataset.theme = saved;
       } catch {}
     </script>
-    <link rel="stylesheet" href="2-code/styles.css" />
-    <script src="2-code/script.js" defer></script>
+    <link rel="stylesheet" href="3-code/styles.css" />
+    <script src="3-code/script.js" defer></script>
   </head>
   <body>
     <nav id="notes" class="note-list" aria-label="Notes">
       <h1>Karen’s Notes</h1>
-      <!-- script.js builds the list from the articles below. -->
+      <!-- script.js builds the list from the notes in 1-notes. -->
     </nav>
 
     <main>
@@ -45,53 +45,30 @@
           </svg>
         </button>
       </div>
-
-      <!--
-        ===== YOUR CONTENT STARTS HERE =====
-        ADD A NOTE: copy an <article>, give it a unique id and a data-date.
-        ADD A LINK: copy an <li>.
-        ADD A PHOTO: put it in 1-images, then copy the <img class="photo">.
-        The <h2> becomes the list title, the first <p> the preview.
-        data-pinned puts a note under "Pinned". The first note opens by default.
-        <mark> means: placeholder, replace before publishing.
-      -->
-
-      <!-- ===== NOTE: LINKS ===== -->
       <article id="links" data-date="2026-12-30" data-pinned>
         <h2>🔗 Links</h2>
         <p>Hello World, here is <a href="#about">Karen</a> 👋</p>
-        <h3>Recent uploads</h3>
+<h3>Recent uploads</h3>
+<h4><a href="https://www.youtube.com/@KarenAudrey">YouTube</a></h4>
+<a href="https://www.youtube.com/watch?v=YR-pJXHcBag" class="video-cover wide" data-youtube="YR-pJXHcBag"><img src="2-images/youtube-cover.jpg" alt="Watch on YouTube: 3 bulan Studienkolleg Kaiserslautern" width="1280" height="720" loading="lazy" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg></a>
+<h4><a href="https://www.tiktok.com/@karennaudrey">TikTok</a></h4>
+<a href="https://www.tiktok.com/@karennaudrey/video/7302389150571908354" class="video-cover"><img src="2-images/tiktok-cover.jpg" alt="Watch on TikTok: Lapor diri / Anmeldung di Jerman" width="1080" height="1920" loading="lazy" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg></a>
+<h3>More</h3>
+<ul>
+<li><a href="https://www.goodreads.com/user/show/95175478-karen">Goodreads</a></li>
+<li><a href="https://open.spotify.com/user/bz68y2ure1x1by01jco10tpcs">Spotify</a></li>
+<li><a href="https://www.pinterest.com/karennaudrey/">Pinterest</a></li>
+</ul>
 
-        <!-- To show another video, replace the ID (twice) and 1-images/youtube-cover.jpg. -->
-        <h4><a href="https://www.youtube.com/@KarenAudrey">YouTube</a></h4>
-        <a class="video-cover wide" data-youtube="YR-pJXHcBag" href="https://www.youtube.com/watch?v=YR-pJXHcBag">
-          <img src="1-images/youtube-cover.jpg" alt="Watch on YouTube: 3 bulan Studienkolleg Kaiserslautern" width="1280" height="720" />
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-        </a>
-
-        <!-- To show another video, replace the link and 1-images/tiktok-cover.jpg. -->
-        <h4><a href="https://www.tiktok.com/@karennaudrey">TikTok</a></h4>
-        <a class="video-cover" href="https://www.tiktok.com/@karennaudrey/video/7302389150571908354">
-          <img src="1-images/tiktok-cover.jpg" alt="Watch on TikTok: Lapor diri / Anmeldung di Jerman" width="1080" height="1920" loading="lazy" />
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-        </a>
-
-        <h3>More</h3>
-        <ul>
-          <li><a href="https://www.goodreads.com/user/show/95175478-karen">Goodreads</a></li>
-          <li><a href="https://open.spotify.com/user/bz68y2ure1x1by01jco10tpcs">Spotify</a></li>
-          <li><a href="https://www.pinterest.com/karennaudrey/">Pinterest</a></li>
-        </ul>
       </article>
-
-      <!-- ===== NOTE: ABOUT ME ===== -->
       <article id="about" data-date="2026-12-30">
         <h2>🧑‍💻 About me</h2>
         <p>Hello World, Karen here.</p>
-        <img class="photo" src="1-images/about-me.jpg" alt="Karen sitting on a rock in the dolomites with sunglasses on. She looks cool" width="1280" height="960" />
-        <p>I study Business Informatics @ HTW Berlin. I help make data make sense and build automations at De Gruyter Brill.</p>
-        <p>In my free time i vibe code and <a href="https://www.instagram.com/wandernating/">touch grass</a> (hike).</p>
-        <p><a href="https://github.com/karenhim">Read my projects.</a></p>
+<img class="photo" src="2-images/about-me.jpg" alt="Karen sitting on a rock in the dolomites with sunglasses on. She looks cool" width="1280" height="960" loading="lazy" />
+<p>I study Business Informatics @ HTW Berlin. I help make data make sense and build automations at De Gruyter Brill.</p>
+<p>In my free time i vibe code and <a href="https://www.instagram.com/wandernating/">touch grass</a> (hike).</p>
+<p><a href="https://github.com/karenhim">Read my projects.</a></p>
+
       </article>
     </main>
   </body>
