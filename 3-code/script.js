@@ -101,36 +101,155 @@ for (const cover of document.querySelectorAll("a[data-youtube]")) {
   });
 }
 
-/* Photos open larger in a pop-up. The alt text is also the caption. */
+/* Galleries swipe without JavaScript. This adds arrows, dots and announcements. */
+function setUpGallery(gallery, onShow = () => {}) {
+  const list = gallery.querySelector("ul");
+  const slides = [...list.children];
+  const captionOf = (index) => slides[index].querySelector("figcaption").textContent;
+  const dots = element("div");
+  dots.className = "dots";
+  dots.setAttribute("aria-hidden", "true");
+  dots.append(...slides.map(() => element("span")));
+  const status = element("p");
+  status.className = "visually-hidden";
+  status.setAttribute("role", "status");
+  let current = 0;
+
+  function show(index) {
+    current = index;
+    [...dots.children].forEach((dot, i) => dot.classList.toggle("current", i === index));
+    previous.setAttribute("aria-disabled", index === 0);
+    next.setAttribute("aria-disabled", index === slides.length - 1);
+    onShow(captionOf(index));
+  }
+  function jump(index) {
+    show(index);
+    list.scrollTo({ left: index * list.clientWidth, behavior: "instant" });
+  }
+  function step(by) {
+    const target = current + by;
+    if (!slides[target]) return;
+    show(target);
+    list.scrollTo({ left: target * list.clientWidth });
+    status.textContent = `Photo ${target + 1} of ${slides.length}: ${captionOf(target)}`;
+  }
+  function arrow(name, label, by, path) {
+    const button = element("button");
+    button.type = "button";
+    button.className = `arrow ${name}`;
+    button.setAttribute("aria-label", label);
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" /></svg>`;
+    button.addEventListener("click", () => step(by));
+    return button;
+  }
+  const previous = arrow("previous", "Previous photo", -1, "m15 5-7 7 7 7");
+  const next = arrow("next", "Next photo", 1, "m9 5 7 7-7 7");
+
+  let settled;
+  list.addEventListener("scroll", () => {
+    clearTimeout(settled);
+    settled = setTimeout(() => {
+      if (list.clientWidth) show(Math.round(list.scrollLeft / list.clientWidth));
+    }, 80);
+  });
+
+  show(0);
+  gallery.prepend(previous, next);
+  gallery.append(dots, status);
+  return { jump, step, current: () => current };
+}
+
+/* Photos open in a lightbox. Photos from a gallery can be swiped there too.
+   The alt text is also the caption. */
 const popup = element("dialog");
 popup.className = "photo-popup";
-popup.setAttribute("aria-labelledby", "photo-caption");
 popup.innerHTML = `
   <form method="dialog">
     <button aria-label="Close photo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
   </form>
-  <figure>
-    <img alt="" />
-    <figcaption id="photo-caption"></figcaption>
-  </figure>`;
+  <div class="gallery"></div>`;
 document.body.append(popup);
+let popupGallery; // only set when there is more than one photo
+let afterClose = () => {};
 
-for (const photo of document.querySelectorAll(".photo")) {
+function openPhotos(photos, start) {
+  const list = element("ul");
+  list.setAttribute("role", "list");
+  for (const photo of photos) {
+    const image = element("img");
+    image.sizes = "100vw"; // larger than in the note, so the browser may pick a larger copy
+    image.srcset = photo.srcset;
+    image.src = photo.src;
+    image.width = photo.getAttribute("width");
+    image.height = photo.getAttribute("height");
+    // A single photo is already described by the name of the dialog.
+    image.alt = photos.length > 1 ? photo.alt : "";
+    image.style.setProperty("--ratio", image.width / image.height);
+    image.style.setProperty("--natural", `${image.width}px`);
+    const caption = element("figcaption", photo.alt);
+    caption.setAttribute("aria-hidden", "true");
+    const figure = element("figure");
+    figure.append(image, caption);
+    const slide = element("li");
+    slide.append(figure);
+    list.append(slide);
+  }
+  const widest = (value) => Math.max(...photos.map(value));
+  const width = (photo) => Number(photo.getAttribute("width"));
+  const height = (photo) => Number(photo.getAttribute("height"));
+  popup.style.setProperty("--ratio", widest((photo) => width(photo) / height(photo)));
+  popup.style.setProperty("--natural", `${widest(width)}px`);
+  popup.classList.toggle("many", photos.length > 1);
+
+  const gallery = popup.querySelector(".gallery");
+  gallery.replaceChildren(list);
+  const nameDialog = (caption) => popup.setAttribute("aria-label", caption);
+  nameDialog(photos[start].alt);
+  popupGallery = photos.length > 1 ? setUpGallery(gallery, nameDialog) : undefined;
+  popup.showModal();
+  popupGallery?.jump(start);
+}
+
+function makeClickable(photo, open) {
   const button = element("button");
   button.type = "button";
   button.className = "photo-button";
   button.setAttribute("aria-haspopup", "dialog");
   photo.replaceWith(button);
   button.append(photo);
-  button.addEventListener("click", () => {
-    popup.querySelector("img").src = photo.src;
-    popup.querySelector("figcaption").textContent = photo.alt;
-    popup.showModal();
+  button.addEventListener("click", open);
+}
+
+for (const gallery of main.querySelectorAll(".gallery")) {
+  const controls = setUpGallery(gallery);
+  const photos = [...gallery.querySelectorAll(".photo")];
+  photos.forEach((photo, index) =>
+    makeClickable(photo, () => {
+      openPhotos(photos, index);
+      // Afterwards, the note shows the photo that was viewed last.
+      afterClose = () => {
+        const last = popupGallery.current();
+        controls.jump(last);
+        photos[last].parentElement.focus({ preventScroll: true });
+      };
+    }),
+  );
+}
+for (const photo of main.querySelectorAll(".photo")) {
+  if (photo.closest(".gallery")) continue;
+  makeClickable(photo, () => {
+    openPhotos([photo], 0);
+    afterClose = () => {};
   });
 }
 
+popup.addEventListener("close", () => afterClose());
+popup.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") popupGallery?.step(-1);
+  if (event.key === "ArrowRight") popupGallery?.step(1);
+});
 // A click outside the photo closes it, and so does the Back button.
 popup.addEventListener("click", (event) => {
   if (event.target === popup) popup.close();

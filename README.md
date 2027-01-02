@@ -14,6 +14,7 @@ Notes are written in Markdown. [Eleventy](https://www.11ty.dev) turns them into 
 | Colors and layout | `3-code/styles.css` |
 | Page frame, GitHub and LinkedIn logos | `3-code/index.njk` |
 | Behavior | `3-code/script.js` |
+| Picture sizes and quality | `3-code/images.js` |
 
 ## Writing a note
 
@@ -34,15 +35,17 @@ The first paragraph becomes the preview in the list.
 ![This caption shows in the lightbox](photo.jpg)
 ```
 
-- **Pictures:** put the file in `2-images/` and write only its name.
+- **Pictures:** put the file in `2-images/` and write only its name. Any size works, including iPhone HEIC photos. The build makes small WebP copies without location data and publishes only those.
+- **Swipeable gallery:** write several pictures directly under each other, without empty lines between them.
 - **Video covers:** `[![Description](cover.jpg)](https://www.youtube.com/watch?v=...)`
+- **Numbered sections:** add `numbered: true` under the date. Headings get I., II., III. and II.1, II.2 automatically.
 - **Pinned note:** add `pinned: true` under the date. Pinned notes come first, then the newest.
 
 ## Setup
 
 The public repository holds only the finished site. These steps are for the private source repository.
 
-You need Git and Node.js 18 or newer.
+You need Git and Node.js 20.9 or newer.
 
 ```bash
 git clone <repository-url>
